@@ -77,6 +77,7 @@ class DepartmentManagementWindow(customtkinter.CTkToplevel):
             msg.CTkMessagebox(title=self.il8n.error, message=f"{self.il8n.department_name}{self.il8n.no_numbers}", icon="cancel")
             return
         
+       
         # no spaces in student id 
         if any(char.isspace() for char in student_id):
             error_fields = [field for field, value in {"Student ID": student_id}.items() if any(char.isspace() for char in value)]

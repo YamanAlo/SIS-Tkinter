@@ -114,7 +114,7 @@ class DashboardWindow(customtkinter.CTk):
             self.db.create_database()
             msg.CTkMessagebox(title=self.il8n.database_info, message=self.il8n.database_created, icon="check", option_1=self.il8n.thanks)
         except sqlite3.Error as err:
-            msg.CTkMessagebox(title=self.il8n.database_info,message= f"{self.il8n.failed_clear_database}: {err}", icon="cancel" )
+            msg.CTkMessagebox(title=self.il8n.database_info,message= f"{self.il8n.failed_clear_database}: + {str(err)}", icon="cancel" )
         
 
     def clear_db(self):
@@ -122,7 +122,7 @@ class DashboardWindow(customtkinter.CTk):
             self.db.clear_database()
             msg.CTkMessagebox(title=self.il8n.database_info, message=self.il8n.clear_database, icon="check", option_1=self.il8n.thanks)
         except sqlite3.Error as err:
-            msg.CTkMessagebox(title=self.il8n.database_info, message=f"{self.il8n.failed_clear_database}: {err}" , icon="cancel")
+            msg.CTkMessagebox(title=self.il8n.database_info, message=f"{self.il8n.failed_clear_database}: + {str(err)}" , icon="cancel")
 
    
 
